@@ -147,6 +147,18 @@ const groups: NavGroup[] = [
             );
           })
         }
+        <li>
+          <a
+            href={getRoutePath("community", lang)}
+            aria-current={route === "community" ? "page" : undefined}
+            class="relative inline-flex min-h-11 items-center rounded-md px-3 text-[0.9375rem] font-semibold text-on-dark transition-colors hover:text-surface aria-current:text-surface"
+          >
+            {t.nav.community}
+            {route === "community" && (
+              <span class="absolute inset-x-3 bottom-0.5 h-0.5 rounded-full bg-primary" aria-hidden="true" />
+            )}
+          </a>
+        </li>
       </ul>
     </nav>
 
@@ -205,6 +217,15 @@ const groups: NavGroup[] = [
           </div>
         ))
       }
+      <a
+        href={getRoutePath("community", lang)}
+        aria-current={route === "community" ? "page" : undefined}
+        class="flex min-h-12 items-center gap-3 rounded-lg px-3 text-lg font-semibold text-on-dark transition-colors hover:bg-dark-raised hover:text-surface aria-current:bg-primary aria-current:text-surface"
+      >
+        <Icon name="user" size={20} class="text-on-dark-muted" />
+        <span class="flex-1">{t.nav.community}</span>
+        <Icon name="arrow-right" size={20} class="text-on-dark-muted" />
+      </a>
       <div class="flex flex-col gap-3 border-t border-dark-raised pt-4">
         <LanguageSwitcher lang={lang} route={route} class="self-start sm:hidden" />
         <a href={sectionHref(route, lang, "contact")} class="btn btn-primary btn-lg">
