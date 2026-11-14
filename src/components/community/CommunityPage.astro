@@ -1,0 +1,157 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import Footer from "../landing/Footer.astro";
+import Header from "../landing/Header.astro";
+import SystemNotices from "../landing/SystemNotices.astro";
+import Icon from "../ui/Icon.astro";
+import { siteConfig } from "../../config";
+import { getRoutePath, sectionHref, useTranslations, type Lang } from "../../i18n/utils";
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang).community;
+
+const videoId = "WRk7asmM5is";
+const embedUrl = `https://www.youtube-nocookie.com/embed/${videoId}?rel=0`;
+const watchUrl = `https://youtu.be/${videoId}`;
+---
+
+<Layout lang={lang} route="community" title={t.meta.title} description={t.meta.description}>
+  <Header lang={lang} route="community" />
+  <main id="main" tabindex="-1" class="focus:outline-none">
+    <section aria-labelledby="community-title" class="relative isolate overflow-hidden bg-background-dark text-surface">
+      <div
+        class="bg-grid-dark pointer-events-none absolute inset-0 -z-10 mask-[radial-gradient(ellipse_at_80%_20%,black_15%,transparent_70%)]"
+        aria-hidden="true"
+      >
+      </div>
+      <div class="container-page flex flex-col gap-5 py-12 sm:py-16 lg:py-20">
+        <nav aria-label={t.breadcrumb.label}>
+          <ol class="flex flex-wrap items-center gap-2 text-sm text-on-dark-muted">
+            <li>
+              <a href={getRoutePath("home", lang)} class="text-on-dark underline-offset-4 hover:text-surface hover:underline">
+                {t.breadcrumb.home}
+              </a>
+            </li>
+            <li aria-hidden="true"><Icon name="chevron-right" size={16} /></li>
+            <li aria-current="page">{t.breadcrumb.current}</li>
+          </ol>
+        </nav>
+        <h1
+          id="community-title"
+          class="max-w-4xl text-[2.125rem] leading-[1.1] font-bold tracking-tight text-balance sm:text-5xl motion-safe:animate-fade-in-up"
+        >
+          {t.hero.titleLead}<span class="text-accent">{t.hero.titleHighlight}</span>.
+        </h1>
+        <p class="max-w-2xl text-lg leading-relaxed text-pretty text-on-dark-muted">{t.hero.intro}</p>
+      </div>
+    </section>
+
+    <section aria-labelledby="community-video" class="bg-surface py-16 lg:py-20">
+      <div class="container-page flex flex-col gap-12">
+        <div class="mx-auto flex max-w-2xl flex-col items-center gap-3 text-center">
+          <p class="eyebrow text-primary">{t.video.eyebrow}</p>
+          <h2 id="community-video" class="text-4xl leading-tight font-bold tracking-tight text-balance sm:text-5xl">
+            {t.video.title}
+          </h2>
+          <p class="text-lg leading-relaxed text-pretty text-text-secondary">{t.video.body}</p>
+        </div>
+
+        <div class="grid items-center gap-10 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] lg:gap-16">
+          <div
+            data-video-embed
+            data-src={embedUrl}
+            data-title={t.video.frameTitle}
+            class="relative aspect-video w-full overflow-hidden rounded-3xl bg-background-dark shadow-[0_24px_48px_-16px_rgb(11_34_57/0.45)]"
+          >
+            <a
+              href={watchUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              data-video-trigger
+              aria-label={`${t.video.play}: ${t.video.frameTitle}`}
+              class="group absolute inset-0 flex items-center justify-center"
+            >
+              <img
+                src={`https://i.ytimg.com/vi/${videoId}/hqdefault.jpg`}
+                alt=""
+                loading="lazy"
+                class="absolute inset-0 size-full object-cover"
+              />
+              <span class="absolute inset-0 bg-background-dark/40 transition-colors group-hover:bg-background-dark/25"></span>
+              <span class="absolute top-4 left-4 flex items-center gap-2 text-sm font-semibold text-surface">
+                <span class="flex size-6 items-center justify-center rounded-full bg-primary">
+                  <svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 1l7 4-7 4z" fill="currentColor"></path></svg>
+                </span>
+                {t.video.caption}
+              </span>
+              <span class="relative flex size-16 items-center justify-center rounded-full bg-primary text-surface shadow-[0_0_0_10px_rgb(255_255_255/0.15)] transition-transform group-hover:scale-110">
+                <svg width="22" height="22" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 1l7 4-7 4z" fill="currentColor"></path></svg>
+              </span>
+            </a>
+          </div>
+
+          <div class="flex flex-col gap-5">
+            <h3 class="text-2xl font-bold tracking-tight">{t.video.listTitle}</h3>
+            <ul class="flex flex-col gap-4">
+              {
+                t.video.items.map((item) => (
+                  <li class="flex items-start gap-3">
+                    <span class="mt-0.5 flex size-6 shrink-0 items-center justify-center rounded-full bg-primary-soft text-primary-dark">
+                      <Icon name="check" size={14} />
+                    </span>
+                    <p class="leading-relaxed text-text-secondary">
+                      <strong class="font-semibold text-text-primary">{item.title}:</strong> {item.text}
+                    </p>
+                  </li>
+                ))
+              }
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="community-cta" class="border-t border-border bg-surface py-16 lg:py-20">
+      <div class="container-page flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
+        <div class="flex max-w-2xl flex-col gap-2">
+          <h2 id="community-cta" class="text-3xl leading-tight font-bold tracking-tight">{t.cta.title}</h2>
+          <p class="text-lg leading-relaxed text-text-secondary">{t.cta.body}</p>
+        </div>
+        <div class="flex flex-col gap-3 xs:flex-row xs:flex-wrap">
+          <a href={sectionHref("community", lang, "contact")} class="btn btn-primary btn-lg">
+            <Icon name="calendar-event" />
+            {t.cta.demo}
+          </a>
+          <a href={siteConfig.webAppUrl} data-webapp-link class="btn btn-outline btn-lg">
+            {t.cta.app}
+            <Icon name="arrow-right" />
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+  <Footer lang={lang} route="community" />
+  <SystemNotices lang={lang} />
+</Layout>
+
+<script>
+  // Load the YouTube player only when asked; without JS the thumbnail is a plain link to the video.
+  document.querySelectorAll<HTMLElement>("[data-video-embed]").forEach((box) => {
+    box.querySelector("[data-video-trigger]")?.addEventListener("click", (event) => {
+      event.preventDefault();
+      const frame = document.createElement("iframe");
+      frame.src = `${box.dataset.src}&autoplay=1`;
+      frame.title = box.dataset.title ?? "";
+      frame.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
+      frame.referrerPolicy = "strict-origin-when-cross-origin";
+      frame.allowFullscreen = true;
+      frame.className = "absolute inset-0 size-full";
+      box.replaceChildren(frame);
+      frame.focus();
+    });
+  });
+</script>

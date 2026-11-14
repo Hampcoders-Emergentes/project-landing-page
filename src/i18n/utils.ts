@@ -49,6 +49,7 @@ export function getLocalizedPath(lang: Lang, path = ""): string {
 export const routes = {
   home: { es: "", en: "" },
   segments: { es: "segmentos", en: "segments" },
+  community: { es: "comunidad", en: "community" },
 } as const satisfies Record<string, Record<Lang, string>>;
 
 export type RouteId = keyof typeof routes;

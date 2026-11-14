@@ -17,6 +17,7 @@
   "nav": {
     "platform": "Platform",
     "roles": "Roles",
+    "community": "Community",
     "problem": "Problem",
     "safety": "Safety",
     "management": "Management",
@@ -497,7 +498,8 @@
       "status": "System status",
       "privacy": "Privacy policy",
       "terms": "Terms of service",
-      "segments": "Interactive demo"
+      "segments": "Interactive demo",
+      "community": "Community"
     },
     "status": {
       "label": "System status",
@@ -517,6 +519,43 @@
     "disclaimer": "ElectroLink monitoring complements, but does not replace, certified electrical installations, residual-current protection devices and the periodic inspections required by Peruvian regulations (OSINERGMIN, INDECI, SUNAFIL). Alarm thresholds must be validated by a licensed electrical engineer for each site.",
     "rights": "All rights reserved.",
     "sample": "Telemetry and dashboard figures on this page are sample data."
+  },
+  "community": {
+    "meta": {
+      "title": "ElectroLink · Community",
+      "description": "Watch the product video and see how ElectroLink protects fast-food kitchens with real-time IoT electrical monitoring."
+    },
+    "breadcrumb": {
+      "label": "Breadcrumb",
+      "home": "Overview",
+      "current": "Community"
+    },
+    "hero": {
+      "titleLead": "Get to know ElectroLink in ",
+      "titleHighlight": "the community",
+      "intro": "A place to see the product in action and meet the people behind electrical safety in fast-food kitchens."
+    },
+    "video": {
+      "eyebrow": "Product tour",
+      "title": "Video About The Product",
+      "body": "Discover how ElectroLink turns live electrical readings into safer kitchens and clearer energy costs.",
+      "frameTitle": "ElectroLink product video",
+      "caption": "ElectroLink — product walk-through",
+      "play": "Play video",
+      "listTitle": "How ElectroLink works",
+      "items": [
+        { "title": "Ground-fault alarms", "text": "detect leakage current before wet-floor cleaning becomes a shock risk." },
+        { "title": "Safe-to-Clean checks", "text": "the crew confirms a circuit is safe right from the station screen." },
+        { "title": "Energy by appliance", "text": "see the kilowatt cost of each piece of equipment in soles." },
+        { "title": "Non-invasive install", "text": "sensors go on the panel with no rewiring, plus audit-ready records." }
+      ]
+    },
+    "cta": {
+      "title": "Want to see it in your kitchen?",
+      "body": "Request a demo and we'll show you ElectroLink with your own site's data.",
+      "demo": "Request a demo",
+      "app": "Open the web app"
+    }
   },
   "segments": {
     "meta": {

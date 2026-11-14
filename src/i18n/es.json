@@ -17,6 +17,7 @@
   "nav": {
     "platform": "Plataforma",
     "roles": "Roles",
+    "community": "Comunidad",
     "problem": "Problema",
     "safety": "Seguridad",
     "management": "Gestión",
@@ -497,7 +498,8 @@
       "status": "Estado del sistema",
       "privacy": "Política de privacidad",
       "terms": "Términos del servicio",
-      "segments": "Demo interactiva"
+      "segments": "Demo interactiva",
+      "community": "Comunidad"
     },
     "status": {
       "label": "Estado del sistema",
@@ -517,6 +519,43 @@
     "disclaimer": "El monitoreo de ElectroLink complementa, pero no reemplaza, las instalaciones eléctricas certificadas, los interruptores diferenciales y las inspecciones periódicas que exige la normativa peruana (OSINERGMIN, INDECI, SUNAFIL). Los umbrales de alarma deben ser validados por un ingeniero electricista colegiado para cada local.",
     "rights": "Todos los derechos reservados.",
     "sample": "Las cifras de telemetría y del panel que aparecen en esta página son datos de ejemplo."
+  },
+  "community": {
+    "meta": {
+      "title": "ElectroLink · Comunidad",
+      "description": "Mira el video sobre el producto y descubre cómo ElectroLink protege cocinas de comida rápida con monitoreo eléctrico IoT en tiempo real."
+    },
+    "breadcrumb": {
+      "label": "Ruta de navegación",
+      "home": "Inicio",
+      "current": "Comunidad"
+    },
+    "hero": {
+      "titleLead": "Conoce ElectroLink en ",
+      "titleHighlight": "la comunidad",
+      "intro": "Un espacio para ver el producto en acción y conocer a las personas detrás de la seguridad eléctrica en cocinas de comida rápida."
+    },
+    "video": {
+      "eyebrow": "Tour del producto",
+      "title": "Video sobre el producto",
+      "body": "Descubre cómo ElectroLink convierte las lecturas eléctricas en vivo en cocinas más seguras y costos de energía más claros.",
+      "frameTitle": "Video sobre el producto ElectroLink",
+      "caption": "ElectroLink — recorrido del producto",
+      "play": "Reproducir video",
+      "listTitle": "Cómo funciona ElectroLink",
+      "items": [
+        { "title": "Alarmas de fuga a tierra", "text": "detectan la corriente de fuga antes de que la limpieza húmeda sea un riesgo de descarga." },
+        { "title": "Verificación Seguro para Limpiar", "text": "el personal confirma que un circuito es seguro desde la pantalla de estación." },
+        { "title": "Energía por equipo", "text": "mira el costo en kilovatios de cada equipo en soles." },
+        { "title": "Instalación no invasiva", "text": "los sensores van en el tablero sin recablear, con registros listos para auditorías." }
+      ]
+    },
+    "cta": {
+      "title": "¿Quieres verlo en tu cocina?",
+      "body": "Solicita una demo y te mostramos ElectroLink con los datos de tu local.",
+      "demo": "Solicitar demo",
+      "app": "Acceder a la app web"
+    }
   },
   "segments": {
     "meta": {
