@@ -6,7 +6,7 @@ const env = import.meta.env;
 
 export const siteConfig = {
   /** Web application login screen. */
-  webAppUrl: env.PUBLIC_WEBAPP_URL || "/login",
+  webAppUrl: env.PUBLIC_WEBAPP_URL || "https://project-frontend-web-gamma.vercel.app/",
   /** Endpoint that receives demo requests as JSON (POST). */
   demoEndpoint: env.PUBLIC_DEMO_ENDPOINT || "",
   /** JSON status endpoint (Statuspage `status.json` or `{ "status": "operational" }`). */
