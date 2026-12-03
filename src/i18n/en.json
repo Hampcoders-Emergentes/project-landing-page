@@ -88,6 +88,8 @@
     }
   },
   "problems": {
+    "evidence": "In December 2019, 2 workers died in a workplace accident at a fast-food restaurant in Pueblo Libre, Lima.",
+    "evidenceSource": "SUNAFIL investigation",
     "eyebrow": "The problem",
     "title": "Water, heat and high-load circuits share the same few square meters.",
     "intro": "Fast-food kitchens run some of the most electrically demanding operations in retail, yet most stores have no live view of what happens inside their breaker panels.",

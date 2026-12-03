@@ -88,6 +88,8 @@
     }
   },
   "problems": {
+    "evidence": "En diciembre de 2019, 2 trabajadores fallecieron en un accidente laboral en un local de comida rápida de Pueblo Libre, Lima.",
+    "evidenceSource": "Investigación de SUNAFIL",
     "eyebrow": "El problema",
     "title": "Agua, calor y circuitos de alta carga comparten los mismos pocos metros cuadrados.",
     "intro": "Las cocinas de comida rápida tienen una de las operaciones con mayor demanda eléctrica del retail, pero la mayoría de locales no ve en tiempo real lo que pasa dentro de sus tableros eléctricos.",

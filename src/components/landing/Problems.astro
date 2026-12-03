@@ -32,6 +32,13 @@ const iconTones = {
   <div class="container-page flex flex-col gap-12 lg:gap-14">
     <SectionHeader id="problem-title" eyebrow={t.eyebrow} title={t.title} intro={t.intro} />
 
+    <p class="max-w-3xl border-l-2 border-primary pl-4 leading-relaxed text-text-secondary" data-electrical-risk-evidence>
+      {t.evidence}{" "}
+      <a class="font-semibold text-primary underline underline-offset-4" href="https://www.gob.pe/institucion/sunafil/noticias/348010-operaciones-arcos-dorados-cumplio-con-cancelar-la-multa-impuesta-por-sunafil-a-consecuencia-del-accidente-mortal-de-dos-jovenes-trabajadores">
+        {t.evidenceSource}
+      </a>
+    </p>
+
     <ul class="grid gap-5 sm:grid-cols-2 xl:grid-cols-4">
       {
         cards.map(({ id, icon, severity }) => {
