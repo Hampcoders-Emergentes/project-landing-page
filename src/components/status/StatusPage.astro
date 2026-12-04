@@ -1,0 +1,124 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import Footer from "../landing/Footer.astro";
+import Header from "../landing/Header.astro";
+import SystemNotices from "../landing/SystemNotices.astro";
+import { siteConfig } from "../../config";
+import { getIntlLocale, getRoutePath, useTranslations, type Lang } from "../../i18n/utils";
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const dict = useTranslations(lang);
+const t = dict.statusPage;
+const breadcrumb = dict.legalPages.breadcrumb;
+---
+
+<Layout lang={lang} route="status" title={t.meta.title} description={t.meta.description}>
+  <Header lang={lang} route="status" />
+  <main id="main" tabindex="-1" class="focus:outline-none">
+    <section aria-labelledby="status-title" class="relative isolate overflow-hidden bg-background-dark text-surface">
+      <div
+        class="bg-grid-dark pointer-events-none absolute inset-0 -z-10 mask-[radial-gradient(ellipse_at_80%_20%,black_15%,transparent_70%)]"
+        aria-hidden="true"
+      >
+      </div>
+      <div class="container-page flex flex-col gap-5 py-12 sm:py-16 lg:py-20">
+        <nav aria-label={breadcrumb.label}>
+          <ol class="flex flex-wrap items-center gap-2 text-sm text-on-dark-muted">
+            <li>
+              <a href={getRoutePath("home", lang)} class="text-on-dark underline-offset-4 hover:text-surface hover:underline">
+                {breadcrumb.home}
+              </a>
+            </li>
+            <li aria-current="page">{t.title}</li>
+          </ol>
+        </nav>
+        <p class="eyebrow text-accent">{t.eyebrow}</p>
+        <h1 id="status-title" class="max-w-4xl text-[2.125rem] leading-[1.1] font-bold tracking-tight text-balance sm:text-5xl">
+          {t.title}
+        </h1>
+      </div>
+    </section>
+
+    <section aria-labelledby="status-card-title" class="bg-surface py-16 lg:py-20">
+      <div class="container-page max-w-3xl">
+        <p class="text-lg leading-relaxed text-pretty text-text-secondary">{t.intro}</p>
+
+        <div
+          data-status-card
+          data-endpoint={siteConfig.apiHealthUrl}
+          data-intl={getIntlLocale(lang)}
+          data-labels={JSON.stringify(t.states)}
+          data-descriptions={JSON.stringify(t.descriptions)}
+          data-last-checked={t.lastChecked}
+          class="mt-10 flex flex-col gap-5 rounded-2xl border border-border bg-subtle p-6 sm:p-8"
+        >
+          <div class="flex flex-wrap items-center gap-3">
+            <h2 id="status-card-title" class="text-xl font-bold tracking-tight">{t.endpointLabel}</h2>
+            <span
+              data-status-badge
+              class="rounded px-2 py-1 text-sm font-semibold tracking-wide text-surface uppercase bg-offline"
+              role="status"
+              aria-live="polite"
+            >
+              {t.states.checking}
+            </span>
+          </div>
+          <p data-status-description class="leading-relaxed text-text-secondary">{t.descriptions.checking}</p>
+          <p data-status-time class="text-sm text-text-secondary"></p>
+          <button type="button" data-status-retry class="btn btn-outline self-start">{t.retry}</button>
+        </div>
+      </div>
+    </section>
+  </main>
+  <Footer lang={lang} route="status" />
+  <SystemNotices lang={lang} />
+</Layout>
+
+<script>
+  import { checkHealth, type HealthState } from "../../scripts/health";
+
+  const card = document.querySelector<HTMLElement>("[data-status-card]");
+  const badge = card?.querySelector<HTMLElement>("[data-status-badge]");
+  const description = card?.querySelector<HTMLElement>("[data-status-description]");
+  const time = card?.querySelector<HTMLElement>("[data-status-time]");
+  const retry = card?.querySelector<HTMLButtonElement>("[data-status-retry]");
+
+  if (card && badge && description && time && retry) {
+    const endpoint = card.dataset.endpoint ?? "";
+    const locale = card.dataset.intl;
+    const labels = JSON.parse(card.dataset.labels ?? "{}") as Record<HealthState | "checking", string>;
+    const descriptions = JSON.parse(card.dataset.descriptions ?? "{}") as Record<HealthState | "checking", string>;
+    const lastChecked = card.dataset.lastChecked ?? "";
+    const fills: Record<HealthState | "checking", string> = {
+      operational: "bg-success",
+      degraded: "bg-warning",
+      disruption: "bg-warning",
+      unknown: "bg-offline",
+      checking: "bg-offline",
+    };
+
+    const show = (state: HealthState | "checking") => {
+      badge.textContent = labels[state];
+      badge.classList.remove("bg-success", "bg-warning", "bg-offline");
+      badge.classList.add(fills[state]);
+      description.textContent = descriptions[state];
+    };
+
+    const run = async () => {
+      retry.disabled = true;
+      show("checking");
+      time.textContent = "";
+      const state = await checkHealth(endpoint);
+      show(state);
+      time.textContent = lastChecked.replace("{time}", new Date().toLocaleTimeString(locale));
+      retry.disabled = false;
+    };
+
+    retry.addEventListener("click", run);
+    run();
+  }
+</script>
