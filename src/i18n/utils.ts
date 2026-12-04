@@ -50,6 +50,10 @@ export const routes = {
   home: { es: "", en: "" },
   segments: { es: "segmentos", en: "segments" },
   community: { es: "comunidad", en: "community" },
+  privacy: { es: "privacidad", en: "privacy" },
+  terms: { es: "terminos", en: "terms" },
+  docs: { es: "docs", en: "docs" },
+  status: { es: "estado", en: "status" },
 } as const satisfies Record<string, Record<Lang, string>>;
 
 export type RouteId = keyof typeof routes;

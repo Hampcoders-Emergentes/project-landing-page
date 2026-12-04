@@ -22,8 +22,8 @@ const iconLinks: { href: string; icon: IconName; label: string; webApp?: boolean
   ...(siteConfig.supportPhone
     ? [{ href: telHref(siteConfig.supportPhone), icon: "headset" as const, label: t.iconLinks.phone }]
     : []),
-  { href: siteConfig.docsUrl, icon: "file", label: t.iconLinks.docs },
-  { href: siteConfig.statusPageUrl, icon: "broadcast", label: t.iconLinks.status },
+  { href: getRoutePath("docs", lang), icon: "file", label: t.iconLinks.docs },
+  { href: getRoutePath("status", lang), icon: "broadcast", label: t.iconLinks.status },
   { href: siteConfig.webAppUrl, icon: "login-2", label: t.iconLinks.webApp, webApp: true },
 ];
 
@@ -103,15 +103,15 @@ const headingClass = "eyebrow text-surface";
       <nav aria-labelledby="footer-resources" class="flex flex-col gap-3">
         <h2 id="footer-resources" class={headingClass}>{t.columns.resources}</h2>
         <ul class="flex flex-col gap-1.5">
-          <li><a href={siteConfig.docsUrl} class={linkClass}>{t.links.docs}</a></li>
+          <li><a href={getRoutePath("docs", lang)} class={linkClass}>{t.links.docs}</a></li>
           <li><a href={siteConfig.webAppUrl} data-webapp-link class={linkClass}>{t.links.webApp}</a></li>
           <li><a href={sectionHref(route, lang, "contact")} class={linkClass}>{t.links.contact}</a></li>
           <li>
             <a
-              href={siteConfig.statusPageUrl}
+              href={getRoutePath("status", lang)}
               class:list={[linkClass, "gap-2"]}
               data-status-indicator
-              data-endpoint={siteConfig.statusEndpoint}
+              data-endpoint={siteConfig.apiHealthUrl}
               data-labels={JSON.stringify(t.status)}
             >
               <Icon name="broadcast" size={18} />
@@ -128,8 +128,8 @@ const headingClass = "eyebrow text-surface";
       <nav aria-labelledby="footer-legal" class="flex flex-col gap-3">
         <h2 id="footer-legal" class={headingClass}>{t.columns.legal}</h2>
         <ul class="flex flex-col gap-1.5">
-          <li><a href={siteConfig.privacyUrl} class={linkClass}>{t.links.privacy}</a></li>
-          <li><a href={siteConfig.termsUrl} class={linkClass}>{t.links.terms}</a></li>
+          <li><a href={getRoutePath("privacy", lang)} class={linkClass}>{t.links.privacy}</a></li>
+          <li><a href={getRoutePath("terms", lang)} class={linkClass}>{t.links.terms}</a></li>
         </ul>
       </nav>
     </div>
@@ -146,8 +146,10 @@ const headingClass = "eyebrow text-surface";
 </footer>
 
 <script>
-  // Footer status indicator. Without PUBLIC_STATUS_ENDPOINT it stays a plain link.
-  type StatusLabels = Record<"checking" | "operational" | "degraded" | "disruption" | "unknown", string>;
+  // Footer status indicator. Consults the API health endpoint (see src/scripts/health.ts).
+  import { checkHealth, type HealthState } from "../../scripts/health";
+
+  type StatusLabels = Record<HealthState | "checking", string>;
 
   const link = document.querySelector<HTMLAnchorElement>("[data-status-indicator]");
   const badge = link?.querySelector<HTMLElement>("[data-status-badge]");
@@ -155,31 +157,22 @@ const headingClass = "eyebrow text-surface";
 
   if (link && badge && endpoint) {
     const labels = JSON.parse(link.dataset.labels ?? "{}") as StatusLabels;
-    const fills = { operational: "bg-success", degraded: "bg-warning", disruption: "bg-warning", unknown: "bg-offline" };
+    const fills: Record<HealthState | "checking", string> = {
+      operational: "bg-success",
+      degraded: "bg-warning",
+      disruption: "bg-warning",
+      unknown: "bg-offline",
+      checking: "bg-offline",
+    };
 
-    const show = (state: keyof typeof fills | "checking") => {
+    const show = (state: HealthState | "checking") => {
       badge.hidden = false;
       badge.textContent = labels[state];
       badge.classList.remove("bg-success", "bg-warning", "bg-offline");
-      badge.classList.add(state === "checking" ? "bg-offline" : fills[state]);
-    };
-
-    const toState = (body: unknown): keyof typeof fills => {
-      const data = body as { status?: string | { indicator?: string } };
-      const value = typeof data.status === "string" ? data.status : data.status?.indicator;
-      if (value === "operational" || value === "none") return "operational";
-      if (value === "degraded" || value === "minor") return "degraded";
-      if (value === "major" || value === "critical" || value === "outage") return "disruption";
-      return "unknown";
+      badge.classList.add(fills[state]);
     };
 
     show("checking");
-    const controller = new AbortController();
-    const timer = setTimeout(() => controller.abort(), 6000);
-    fetch(endpoint, { cache: "no-store", signal: controller.signal })
-      .then((response) => (response.ok ? response.json() : Promise.reject(new Error(`HTTP ${response.status}`))))
-      .then((body) => show(toState(body)))
-      .catch(() => show("unknown"))
-      .finally(() => clearTimeout(timer));
+    checkHealth(endpoint).then(show);
   }
 </script>

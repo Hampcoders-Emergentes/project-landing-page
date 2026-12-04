@@ -3,7 +3,7 @@ import Icon from "../ui/Icon.astro";
 import SectionHeader from "../ui/SectionHeader.astro";
 import type { IconName } from "../ui/icon-names";
 import { siteConfig, telHref } from "../../config";
-import { useTranslations, type Lang } from "../../i18n/utils";
+import { getRoutePath, useTranslations, type Lang } from "../../i18n/utils";
 
 interface Props {
   lang: Lang;
@@ -199,7 +199,7 @@ const errorClass = "flex items-start gap-1.5 text-sm font-medium text-text-prima
               class="mt-0.5 size-5 shrink-0 accent-primary"
             />
             <label for="demo-consent" class="text-sm leading-relaxed text-text-secondary">
-              {t.form.consent.before}<a href={siteConfig.privacyUrl} class="font-semibold text-primary underline underline-offset-2">{t.form.consent.link}</a>{t.form.consent.after}
+              {t.form.consent.before}<a href={getRoutePath("privacy", lang)} class="font-semibold text-primary underline underline-offset-2">{t.form.consent.link}</a>{t.form.consent.after}
             </label>
           </div>
           <p id="demo-consent-error" class={errorClass} hidden data-error-for="consent">
