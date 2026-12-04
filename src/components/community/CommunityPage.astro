@@ -17,6 +17,10 @@ const t = useTranslations(lang).community;
 const videoId = "WRk7asmM5is";
 const embedUrl = `https://www.youtube-nocookie.com/embed/${videoId}?rel=0`;
 const watchUrl = `https://youtu.be/${videoId}`;
+
+const teamVideoId = "th5ObM_Yml4";
+const teamEmbedUrl = `https://www.youtube-nocookie.com/embed/${teamVideoId}?rel=0`;
+const teamWatchUrl = `https://youtu.be/${teamVideoId}`;
 ---
 
 <Layout lang={lang} route="community" title={t.meta.title} description={t.meta.description}>
@@ -111,6 +115,51 @@ const watchUrl = `https://youtu.be/${videoId}`;
               }
             </ul>
           </div>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="community-team" class="border-t border-border bg-surface py-16 lg:py-20">
+      <div class="container-page flex flex-col gap-12">
+        <div class="mx-auto flex max-w-2xl flex-col items-center gap-3 text-center">
+          <p class="eyebrow text-primary">{t.team.eyebrow}</p>
+          <h2 id="community-team" class="text-4xl leading-tight font-bold tracking-tight text-balance sm:text-5xl">
+            {t.team.title}
+          </h2>
+          <p class="text-lg leading-relaxed text-pretty text-text-secondary">{t.team.body}</p>
+        </div>
+
+        <div
+          data-video-embed
+          data-src={teamEmbedUrl}
+          data-title={t.team.frameTitle}
+          class="relative mx-auto aspect-video w-full max-w-4xl overflow-hidden rounded-3xl bg-background-dark shadow-[0_24px_48px_-16px_rgb(11_34_57/0.45)]"
+        >
+          <a
+            href={teamWatchUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            data-video-trigger
+            aria-label={`${t.team.play}: ${t.team.frameTitle}`}
+            class="group absolute inset-0 flex items-center justify-center"
+          >
+            <img
+              src={`https://i.ytimg.com/vi/${teamVideoId}/hqdefault.jpg`}
+              alt=""
+              loading="lazy"
+              class="absolute inset-0 size-full object-cover"
+            />
+            <span class="absolute inset-0 bg-background-dark/40 transition-colors group-hover:bg-background-dark/25"></span>
+            <span class="absolute top-4 left-4 flex items-center gap-2 text-sm font-semibold text-surface">
+              <span class="flex size-6 items-center justify-center rounded-full bg-primary">
+                <svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 1l7 4-7 4z" fill="currentColor"></path></svg>
+              </span>
+              {t.team.caption}
+            </span>
+            <span class="relative flex size-16 items-center justify-center rounded-full bg-primary text-surface shadow-[0_0_0_10px_rgb(255_255_255/0.15)] transition-transform group-hover:scale-110">
+              <svg width="22" height="22" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 1l7 4-7 4z" fill="currentColor"></path></svg>
+            </span>
+          </a>
         </div>
       </div>
     </section>
