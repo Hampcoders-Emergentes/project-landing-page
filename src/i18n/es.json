@@ -552,11 +552,118 @@
         { "title": "Instalación no invasiva", "text": "los sensores van en el tablero sin recablear, con registros listos para auditorías." }
       ]
     },
+    "team": {
+      "eyebrow": "Nuestro equipo",
+      "title": "Video sobre el equipo",
+      "body": "Conoce a las personas detrás de ElectroLink y su compromiso con la seguridad eléctrica en cocinas.",
+      "frameTitle": "Video sobre el equipo de ElectroLink",
+      "caption": "ElectroLink — conoce al equipo",
+      "play": "Reproducir video"
+    },
     "cta": {
       "title": "¿Quieres verlo en tu cocina?",
       "body": "Solicita una demo y te mostramos ElectroLink con los datos de tu local.",
       "demo": "Solicitar demo",
       "app": "Acceder a la app web"
+    }
+  },
+  "statusPage": {
+    "meta": {
+      "title": "ElectroLink · Estado del sistema",
+      "description": "Comprueba en tiempo real si la API de ElectroLink está activa."
+    },
+    "eyebrow": "Estado del sistema",
+    "title": "Estado de la API",
+    "intro": "Esta página consulta el endpoint de salud de la API de ElectroLink cada vez que se abre, para confirmar si el servicio está activo.",
+    "endpointLabel": "API de ElectroLink",
+    "retry": "Volver a comprobar",
+    "lastChecked": "Última comprobación: {time}",
+    "states": {
+      "checking": "Comprobando…",
+      "operational": "Operativo",
+      "degraded": "Degradado",
+      "disruption": "Con error",
+      "unknown": "No disponible"
+    },
+    "descriptions": {
+      "checking": "Consultando la API…",
+      "operational": "La API respondió correctamente: el servicio está activo.",
+      "degraded": "La API respondió, pero con un estado distinto del esperado.",
+      "disruption": "La API respondió con un error. El servicio podría no estar disponible.",
+      "unknown": "No pudimos comprobar el estado. Puede ser un problema de conexión o de acceso a la API."
+    }
+  },
+  "legalPages": {
+    "docs": {
+      "meta": {
+        "title": "ElectroLink · Documentación",
+        "description": "Qué es ElectroLink, cómo está compuesto, cómo leer sus alertas y cómo empezar."
+      },
+      "eyebrow": "Documentación",
+      "title": "Documentación de ElectroLink",
+      "updated": "Versión 1.0 · 3 de diciembre de 2026",
+      "intro": "Esta guía explica qué es ElectroLink, qué componentes lo forman, cómo interpretar sus alertas y cómo empezar a usarlo en tu local.",
+      "sections": [
+        { "title": "1. Qué es ElectroLink", "paragraphs": ["ElectroLink es una solución IoT para monitorear en tiempo real la infraestructura eléctrica de locales de comida rápida. Detecta fugas de corriente a tierra, sobrecalentamientos y consumos anómalos antes de que se conviertan en un accidente, una parada de operaciones o una factura innecesaria."] },
+        { "title": "2. Componentes", "paragraphs": ["Sensores en el tablero: se instalan en el tablero eléctrico del local sin recablear. Miden corriente de fuga, temperatura y consumo de cada circuito.", "Pasarela de borde: recibe las lecturas de los sensores y mantiene el panel local en funcionamiento, incluso si el local no tiene conexión a internet.", "Plataforma web: muestra el estado de cada local, el historial de alertas y el consumo por equipo, y está disponible para el personal de gestión desde cualquier navegador."] },
+        { "title": "3. Cómo leer el estado del local", "paragraphs": ["Cada circuito muestra uno de tres colores. Verde: operación normal. Amarillo: una lectura se acerca a su umbral y conviene revisarla pronto. Rojo: hay una condición de riesgo y se debe actuar de inmediato siguiendo el instructivo de la alerta."] },
+        { "title": "4. Alertas y respuesta", "paragraphs": ["Cada alerta incluye una descripción breve y una acción recomendada en lenguaje simple, pensada para personal no técnico. Las alertas de fuga a tierra indican que no se debe realizar limpieza húmeda en el circuito afectado.", "Antes de limpiar una zona, el personal puede confirmar en la pantalla de la estación que el circuito está seguro. Esa confirmación queda registrada para auditoría."] },
+        { "title": "5. Consumo de energía por equipo", "paragraphs": ["ElectroLink estima el consumo de cada equipo en kilovatios-hora y su costo aproximado en soles. Con esta información se pueden identificar equipos que consumen más de lo esperado y planificar mantenimientos."] },
+        { "title": "6. Primeros pasos", "paragraphs": ["1. Solicita una demo desde la página de contacto para revisar el caso de tu local.", "2. Coordinamos la instalación de los sensores en el tablero, sin cortes prolongados de energía.", "3. Ingresa a la aplicación web con las credenciales que te entregamos y revisa el estado de tus circuitos."] },
+        { "title": "7. Preguntas frecuentes", "paragraphs": ["¿Necesito cambiar el cableado? No. Los sensores se instalan en el tablero sin recablear.", "¿Funciona sin internet? El panel local sigue mostrando el estado de los circuitos. La plataforma web se actualiza cuando la conexión vuelve.", "¿Quién puede ver los datos? Solo el personal autorizado de tu empresa, según los permisos que definas en la plataforma."] },
+        { "title": "8. Soporte", "paragraphs": ["Para dudas técnicas o de contratación, usa el formulario de contacto de esta página o escribe al correo de ventas indicado en el pie de página."] }
+      ]
+    },
+    "breadcrumb": {
+      "label": "Ruta de navegación",
+      "home": "Inicio"
+    },
+    "privacy": {
+      "meta": {
+        "title": "ElectroLink · Política de privacidad",
+        "description": "Cómo ElectroLink recopila, usa y protege tus datos personales."
+      },
+      "eyebrow": "Legal",
+      "title": "Política de privacidad",
+      "updated": "Última actualización: 3 de diciembre de 2026",
+      "intro": "En ElectroLink respetamos tu privacidad. Esta política explica qué datos personales recopilamos a través de nuestro sitio web y de las solicitudes de demo, para qué los usamos y qué derechos tienes sobre ellos. Este documento es ficticio y se elabora con fines académicos.",
+      "sections": [
+        { "title": "1. Responsable del tratamiento", "paragraphs": ["HampCoders, con RUC 00000000000 (ficticio) y domicilio en Av. Ficticia 123, Lima, Perú (dirección ficticia), es responsable del tratamiento de los datos personales descritos en esta política. Para consultas puedes escribir a privacidad@example.com."] },
+        { "title": "2. Datos que recopilamos", "paragraphs": ["Recopilamos los datos que nos proporcionas voluntariamente al solicitar una demo o al contactarnos: nombre, correo electrónico, teléfono, nombre de tu empresa o local y el mensaje que nos envíes.", "También recopilamos datos técnicos de navegación, como dirección IP, tipo de navegador, páginas visitadas y fecha y hora de acceso, necesarios para el funcionamiento y la seguridad del sitio."] },
+        { "title": "3. Finalidades del tratamiento", "paragraphs": ["Usamos tus datos para responder tus consultas, coordinar y gestionar las demos, enviarte información comercial sobre ElectroLink si lo autorizas, mejorar el sitio web y proteger nuestros sistemas frente a usos indebidos."] },
+        { "title": "4. Base legal", "paragraphs": ["El tratamiento se basa en tu consentimiento, que otorgas al marcar la casilla del formulario, y, cuando corresponda, en la ejecución de medidas previas a la contratación que tú solicitas. Todo ello conforme a la Ley N.° 29733, Ley de Protección de Datos Personales, y su Reglamento, aprobado por Decreto Supremo N.° 003-2013-JUS."] },
+        { "title": "5. Datos de monitoreo eléctrico", "paragraphs": ["Las lecturas eléctricas y de consumo que los sensores de ElectroLink capturan en las instalaciones de nuestros clientes son información operativa de cada cliente. Se tratan para prestar el servicio contratado, siguiendo las instrucciones del cliente, y no se usan para identificar personas. Las condiciones específicas se definen en el contrato de servicio."] },
+        { "title": "6. Conservación", "paragraphs": ["Conservamos tus datos mientras sea necesario para la finalidad con la que fueron recopilados y, después, durante el plazo que exija la ley o para atender posibles responsabilidades."] },
+        { "title": "7. Compartición con terceros", "paragraphs": ["No vendemos tus datos personales. Podemos compartirlos con proveedores que nos ayudan a operar el sitio y el servicio, como alojamiento en la nube y herramientas de correo electrónico. Estos proveedores solo los tratan siguiendo nuestras instrucciones. También podemos hacerlo cuando una norma legal lo exija."] },
+        { "title": "8. Seguridad", "paragraphs": ["Aplicamos medidas técnicas y organizativas razonables para proteger tus datos contra acceso, alteración, pérdida o tratamiento no autorizado. Ningún sistema es completamente infalible, por lo que no podemos garantizar una seguridad absoluta."] },
+        { "title": "9. Tus derechos", "paragraphs": ["Puedes ejercer tus derechos de acceso, rectificación, cancelación y oposición (derechos ARCO), así como revocar tu consentimiento en cualquier momento. Escribe a privacidad@example.com con el asunto “Derechos de datos personales”. Responderemos dentro de los plazos previstos por la ley."] },
+        { "title": "10. Cambios en esta política", "paragraphs": ["Podemos actualizar esta política. Publicaremos la versión vigente en esta página e indicaremos la fecha de la última actualización."] }
+      ]
+    },
+    "terms": {
+      "meta": {
+        "title": "ElectroLink · Términos del servicio",
+        "description": "Condiciones de uso del sitio web y de los servicios de ElectroLink."
+      },
+      "eyebrow": "Legal",
+      "title": "Términos del servicio",
+      "updated": "Última actualización: 3 de diciembre de 2026",
+      "intro": "Estos términos regulan el uso de nuestro sitio web y de los servicios de ElectroLink. Al acceder o usar el sitio, aceptas estas condiciones. Si no estás de acuerdo, no uses el sitio. Este documento es ficticio y se elabora con fines académicos.",
+      "sections": [
+        { "title": "1. Partes del acuerdo", "paragraphs": ["Estos términos son un acuerdo entre tú (o la empresa que representas) y HampCoders, con RUC 00000000000 (ficticio). Si actúas en nombre de una empresa, declaras tener facultades para obligarla."] },
+        { "title": "2. Descripción del servicio", "paragraphs": ["ElectroLink es una solución IoT que combina sensores instalados en el tablero eléctrico con una plataforma web para monitorear en tiempo real la infraestructura eléctrica de locales comerciales y generar alertas. El alcance, la instalación y los precios se establecen en la propuesta comercial o el contrato firmado."] },
+        { "title": "3. Uso del sitio", "paragraphs": ["Te comprometes a usar el sitio y los servicios de forma lícita, a no intentar vulnerar su seguridad, a no extraer contenido de forma masiva y a proporcionar información veraz al solicitar una demo."] },
+        { "title": "4. Cuentas y acceso", "paragraphs": ["Eres responsable de la confidencialidad de tus credenciales y de toda actividad realizada con tu cuenta. Debes avisarnos de inmediato si detectas un uso no autorizado."] },
+        { "title": "5. Solicitud de demo", "paragraphs": ["Solicitar una demo no genera ninguna obligación de compra. Nos comunicaremos contigo con los datos que nos proporciones."] },
+        { "title": "6. Alcance en seguridad eléctrica", "paragraphs": ["ElectroLink es una herramienta de monitoreo y alerta. No reemplaza las inspecciones, el mantenimiento, las instalaciones ni las obligaciones de seguridad y salud en el trabajo que correspondan a tu empresa, ni las acciones del personal ante una emergencia."] },
+        { "title": "7. Limitación de responsabilidad", "paragraphs": ["En la medida permitida por la ley, nuestra responsabilidad se limita a los montos pagados por el servicio en los doce meses anteriores al hecho que la origina, salvo dolo o negligencia grave."] },
+        { "title": "8. Propiedad intelectual", "paragraphs": ["El sitio, la marca ElectroLink, los textos, diseños y software son propiedad de HampCoders o de sus licenciantes, y están protegidos por la normativa aplicable. No se concede ninguna licencia distinta al uso previsto en estos términos."] },
+        { "title": "9. Precios y pagos", "paragraphs": ["Los precios, la suscripción mensual y las condiciones de pago se rigen por la propuesta comercial o el contrato correspondiente."] },
+        { "title": "10. Suspensión y terminación", "paragraphs": ["Podemos suspender o terminar el acceso si incumples estos términos o la ley, con aviso previo cuando sea razonable."] },
+        { "title": "11. Modificaciones", "paragraphs": ["Podemos modificar estos términos. La versión vigente se publicará en esta página con su fecha de actualización. El uso continuado del sitio implica la aceptación de los cambios."] },
+        { "title": "12. Ley aplicable y jurisdicción", "paragraphs": ["Estos términos se rigen por las leyes de la República del Perú. Cualquier controversia se someterá a los tribunales de Lima Metropolitana, sin perjuicio de los mecanismos de solución de controversias que las partes acuerden en el contrato."] },
+        { "title": "13. Contacto", "paragraphs": ["Para consultas sobre estos términos, escribe a contacto@example.com."] }
+      ]
     }
   },
   "segments": {
